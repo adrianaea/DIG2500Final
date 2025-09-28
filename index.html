@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ariana Grande</title>
+
+    <link rel="stylesheet" href="styles/style.css" id="pageStyle" /> <!-- default stylesheet that gets swaps for dark mode -->
+    <script src="scripts/styleSwitch.js"></script> <!-- script that switches CSS style sheet --> 
+    <script src="scripts/albums.js"></script> <!-- script that handles album modal popups and content -->
+    <script src="scripts/songGenerator.js"></script> <!-- script that generates and embeds random song -->
+  </head>
+
+  <body>
+    <nav> <!-- navigation bar that smoothly scrolls to different sections of the page-->
+      <button id="switchStyleButton">Change Style</button>
+      <ul id="nav-links">
+        <!-- links in the nav bar that jump to their sections -->
+        <li><a href="#intro" style="color: #ff9ef2">Ariana Grande</a></li>
+        <li><a href="#music">Music Career</a></li>
+        <li><a href="#achievements">Achievements</a></li>
+        <li><a href="#life">Personal Life</a></li>
+        <li><a href="#social">Social Media</a></li>
+        <li><a href="#recent" style="color: #2defdf">Recent Releases</a></li>
+        <li><a href="#random-song" style="color: #e91e63">Song Generator</a></li>
+      </ul>
+    </nav>
+
+    <!-- content area for entire page for consistent margins -->
+    <div class="page-content"> 
+      <!-- intro section: flex layout to position the image and text next to each other --> 
+      <section id="intro"> 
+        <img src="media/ariana.webp" alt="Ariana Grande" id="ari"/>
+        <div class="intro-text">
+          <h1>Ariana Grande</h1> 
+          <p>Ariana Grande is an American singer, songwriter, and actress. She is known for her wide vocal range and has received numerous awards throughout her career. She has released several successful albums and singles, becoming one of the best-selling music artists in the world. Grande's music often explores themes of love, heartbreak, and empowerment, and she is recognized for her philanthropic efforts and advocacy for mental health awareness.</p>
+        </div>
+      </section>
+
+      <!-- biography section: small background info on artist -->
+      <section id="bio"> 
+        <h2>Biography</h2>
+        <p> Ariana Grande was born on June 26, 1993, in Boca Raton, Florida. She began her career in theater and television before transitioning to music. She gained fame for her role as Cat Valentine on the Nickelodeon television series <em>"Victorious"</em> and its spin-off, <em>"Sam & Cat."</em> Grande's music career took off with her debut single, <em>"The Way,"</em> featuring Mac Miller, which showcased her impressive vocal abilities and garnered widespread acclaim.</p>
+      </section>
+
+      <!-- music career section: artist's discography with album grid that is clickable and triggers a modal with more info via script file -->
+      <section id="music"> 
+        <h2>Music Career</h2>
+        <p> Grande's debut album, <em>"Yours Truly,"</em> was released in 2013 and debuted at number one on the US Billboard 200 chart. She has since released several successful albums, including <em>"My Everything,"</em> <em>"Dangerous Woman,"</em> <em>"Sweetener,"</em> <em>"Thank U, Next,"</em> and <em>"Positions."</em> Her music is known for its blend of pop, R&B, and soul influences. She recently released the deluxe and a capella version of her 2024 album <em>"Eternal Sunshine,"</em> which included 6 additional songs as well as a capella of all the songs originally on the album.</p>
+
+        <div class="music-content"> <!-- content div for albums -->
+          <div class="albums-grid">
+            <!-- album containers with data attributes (album cover and div for media content) for script interaction -->
+            <!--Yours Truly -->
+            <div class="album-container" data-album="yours-truly">
+              <img src="media/yourstruly.jpg" alt="yourstruly" class="album-cover"/>
+              <div class="album-media"></div>
+            </div>
+            <!--My Everything -->
+            <div class="album-container" data-album="my-everything">
+              <img src="media/myeverything.jpg" alt="myeverything" class="album-cover"/>
+              <div class="album-media"></div>
+            </div>
+            <!--Dangerous Woman -->
+            <div class="album-container" data-album="dangerous-woman">
+              <img src="media/dangerouswoman.jpg" alt="dangerouswoman" class="album-cover"/>
+              <div class="album-media"></div>
+            </div>
+            <!--Sweetener -->
+            <div class="album-container" data-album="sweetener">
+              <img src="media/sweetener.jpg" alt="sweetener" class="album-cover"/>
+              <div class="album-media"></div>
+            </div>
+            <!--thank u, next-->
+            <div class="album-container" data-album="thank-u-next">
+              <img src="media/thankunext.jpg" alt="thankunext" class="album-cover"/>
+              <div class="album-media"></div>
+            </div>
+            <!--Positions -->
+            <div class="album-container" data-album="positions">
+              <img src="media/positions.jpg" alt="positions" class="album-cover"/>
+              <div class="album-media"></div>
+            </div>
+            <!--eternal sunshine -->
+            <div class="album-container" data-album="eternal-sunshine">
+              <img src="media/eternalsunshine.jpg" alt="eternalsunshine" class="album-cover"/>
+              <div class="album-media"></div>
+            </div>
+            <!--eternal sunshine: brighter days ahead -->
+            <div class="album-container" data-album="brighter-days">
+              <img src="media/brighterdays.jpg" alt="brighterdays" class="album-cover"/>
+              <div class="album-media"></div>
+            </div>
+
+            <!-- modal overlay (hidden by default), displayed when an album is clicked, shows detailed album info -->
+            <div class="modal-overlay" id="songsModal">
+              <div class="songs-modal">
+                <div class="modal-header">
+                  <h3 class="modal-title" id="modalAlbumTitle">Album Title</h3>
+                  <button class="close-modal">&times;</button>
+                </div>
+                <div class="modal-content" id="modalContent">
+                  <!-- Content will be inserted here by JavaScript -->
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- achievements section: artist's awards and nominations -->
+      <section id="achievements">
+        <h2>Achievements</h2>
+        <p> Ariana Grande has received numerous awards and accolades throughout her career, accumulating over 850 nominations and 370 wins, including Grammy Awards, American Music Awards, and Billboard Music Awards. She is known for her powerful vocals and has been recognized as one of the best-selling music artists in the world.</p>
+        <!-- table uses th for headers and td for data, listing different awards throughout artist's career -->
+        <div>
+          <table align="center">
+            <tr>
+              <th>Number of Nominated Awards</th>
+              <th>Awards Won</th>
+              <th>Presented By</th>
+              <th>Nominated Work</th>
+              <th>Years</th>
+            </tr>
+            <tr>
+              <td>15</td>
+              <td>New Artist of the Year 2013; Favorite Pop/Rock Female Artist 2015; Artist of the Year 2016</td>
+              <td>American Music Awards</td>
+              <td>Herself; Sweetener World Tour; Thank U, Next; "7 Rings"; "Rain On Me" (with Lady Gaga); Save Your Tears (Remix) (with The Weeknd); Positions</td>
+              <td>2013-2021</td>
+            </tr>
+            <tr>
+              <td>36</td>
+              <td>Best Newcomer 2013; Best Televised Performance 2014; Rising Star 2014; Wooman of the Year 2018; Top Female Artist 2019; Billboard Chart Achievement Award 2019</td>
+              <td>Billboard Music Awards</td>
+              <td>Herself; "Problem" (with Iggy Azalea); Herself, Iggy Azalea, and Charli XCX; My Everything; "Break Free" (feat. Zedd); Thank U, Next; "Rain On Me" (with Lady Gaga); "Save Your Tears (Remix)" (with The Weeknd); "Die For You (Remix)" (with The Weeknd); "Yes, And?"</td>
+              <td>2014-2024</td>
+            </tr>
+            <tr>
+              <td>18</td>
+              <td>Best Pop Vocal Album 2019; Best Pop Duo/Group Performance 2021</td>
+              <td>Grammys</td>
+              <td>Bang Bang (with Jessie J and Nicki Minaj); My Everything; Dangerous Woman; "Dangerous Woman"; "God is a Woman"; Sweetener; Thank U, Next; "7 Rings"; "Boyfriend" (with Social House); "Rain On Me" (with Lady Gaga); "Positions"; Positions; Planet Her (as songwriter and featured artist)</td>
+              <td>2015-2025</td>
+            </tr>
+            <tr>
+              <td>37</td>
+              <td>Best Pop Video 2014; Best Pop 2018; Artist of the Year 2019;Best Art Direction 2019; Song of the Summer 2019; Song of the Year 2020; Best Cinmatography 2020; Best Collaboration 2020;Best Music Video from Home 2020</td>
+              <td>MTV Video Music Awards</td>
+              <td>Herself; "Problem" (feat. Iggy Azalea); "Love Me Harder" (with The Weeknd); "Bang Bang" (with Jessie J and Nicki Minaj); "Into You"; "Let Me Love You" (feat. Lil Wayne); "Side to Side" (feat. Nicki Minaj); "No tears Left To Cry"; "Thank U, Next"; "7 Rings"; "God is a Woman"; "Boyfriend" (with Social House); Rule The World (2 Chainz feat. Ariana Grande); "Rain On Me" (with Lady Gaga); "Stuck With U" (feat. Justin Bieber)</td>
+              <td>2014-2020</td>
+            </tr>
+          </table>
+        </div>
+      </section>
+
+      <!-- personal life section: brief info on artist's personal struggles and advocacy -->
+      <section id="life">
+        <h2>Personal Life</h2>
+        <p>Grande has been open about her personal struggles, including anxiety and the impact of the Manchester Arena bombing in 2017. She continues to use her platform to advocate for mental health awareness. Grande has continued to work on new music and is expected to release more singles and albums in the future. Her fans eagerly anticipate her next musical endeavors and the release of <em>"Wicked."</em></p>
+        <p>Grande's openness about her personal life, including her relationships and mental health struggles, has endeared her to many fans who appreciate her authenticity and vulnerability. She continues to be a role model for young people around the world.</p>
+        <p>Grande's impact on the music industry and her ability to connect with fans through her music and personal experiences have solidified her status as one of the most influential artists of her generation. Her dedication to her craft and her philanthropic efforts make her a beloved figure in both the entertainment industry and among her fans.</p>
+      </section>
+
+      <!-- social media section: links to artist's social media accounts, flex container to display clickable icons, each icon is wrapped in a link that opens new tab -->
+      <section id="social">
+        <h2>Social Media</h2>
+        <p>Ariana Grande is active on many social media platforms, where she shares updates about her music, personal life, and advocacy work. You can follow her on:</p>
+        <div class="social-links">
+          <a href="https://www.instagram.com/arianagrande/" target="_blank"><img src="media/instagram.webp" alt="Follow Ariana Grande on Instagram" width="150"/></a>
+          <a href="https://www.facebook.com/arianagrande" target="_blank"><img src="media/facebook.webp" alt="Follow Ariana Grande on Facebook" width="150"/></a>
+          <a href="https://www.youtube.com/user/ArianaGrandeVevo" target="_blank"><img src="media/youtube.png" alt="Subscribe to Ariana Grande on YouTube" width="150"/></a>
+          <a href="https://www.tiktok.com/@arianagrande" target="_blank"><img src="media/tiktok.png" alt="Follow Ariana Grande on TikTok" width="150"/></a>
+        </div>
+      </section>
+
+      <!-- recent section: displays embeded recent release and videos -->
+      <section id="recent">
+        <h1>Recent Ariana Grande</h1>
+        <h3>Most Recent Release</h3>
+        <iframe style="border-radius: 12px" src="https://open.spotify.com/embed/album/2xqTa2dCR54yYHEcttiXyD?utm_source=generator" width="100%" height="352" frameborder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+
+        <div class="video-row">
+          <div class="video-item">
+            <h3>Most Recent Music Video</h3>
+            <iframe width="560" height="315" src="https://www.youtube.com/embed/yj1Kvhog6PU?si=pwwwdDRxMuXvay1H" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+          </div>
+
+          <div class="video-item">
+            <h3>Most Recent Interview</h3>
+            <iframe width="560" height="315" src="https://www.youtube.com/embed/8VXAinjv_EM?si=IqPYFOwsA4daUlYP" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+          </div>
+        </div>
+      </section>
+
+      <br />
+
+      <!-- random song generator section: has input field and button to generate a random song from the artist. script selects and embeds a radom song in iframe -->
+      <section id="random-song">
+        <h2>Random Song Generator</h2>
+        <p>Enter a number between 1 and 15, then click the button <br /> to hear a random Ariana Grande song:</p>
+        <!-- input field for user to enter a number -->
+        <input type="number" id="songInput" min="1" max="15" placeholder="Type Here"/>
+        <!-- button that triggers the song generation -->
+        <button id="generateBtn">Generate Song</button>
+        <br /><br />
+        <!-- script embeded song -->
+        <iframe id="songIframe" style="border-radius: 12px" width="100%" height="352" frameborder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" src=""></iframe>
+      </section>
+
+      <!-- conclusion section: wraps up the page with a summary of the artist's impact and ongoing influence -->
+      <section id="conclusion">
+        <h2>Conclusion</h2>
+        <p>Ariana Grande has made a significant impact on the music industry and continues to inspire fans around the world with her talent, resilience, and advocacy. Her contributions to music and culture are celebrated globally. She remains a powerful voice in the industry, and her fans eagerly await her future projects and performances. Whether through her music, philanthropy, or personal advocacy, Ariana Grande continues to leave a lasting legacy that resonates with millions. Her journey from a young actress to a global pop icon is a testament to her talent, hard work, and dedication to her craft. As she continues to evolve as an artist, fans can look forward to more incredible music and performances from this talented star.</p>
+      </section>
+    </div>
+
+    <!-- footer section: contains project credits and links to sections of the page -->
+    <footer>
+      <p>DIG2500 Final Project</p>
+      <p>Adriana Abreu &copy; 2025 Ariana Grande</p>
+      <ul>
+        <li><a href="#top">Ariana Grande</a></li>
+        <li><a href="#bio">Biography</a></li>
+        <li><a href="#music">Music Career</a></li>
+        <li><a href="#achievements">Achievements</a></li>
+        <li><a href="#life">Personal Life</a></li>
+        <li><a href="#social">Social Media</a></li>
+        <li><a href="#recent">Recent Ariana Grande</a></li>
+        <li><a href="#random-song">Random Song Generator</a></li>
+        <li><a href="#conclusion">Conclusion</a></li>
+      </ul>
+    </footer>
+  </body>
+</html>
